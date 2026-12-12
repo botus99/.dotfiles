@@ -54,8 +54,8 @@ done
 cd "$HOME"
 sudo ln -s "$HOME/.local/share/fonts/NerdFonts/" "/usr/share/fonts/"
 
-### update font cache
-fc-cache -fv
+### update font cache (and be quiet about it)
+fc-cache -fv >/dev/null
 
 ### success message
 echo -e "\033[36m ✅ ٩(ˊᗜˋ*)و Nerd Fonts successfully installed ✅ \033[0m"
