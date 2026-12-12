@@ -43,7 +43,7 @@ wezterm,wezterm,org.wezfurlong.wezterm
 ^tag(browsers)
 back,^back()
 browser,x-www-browser,web-browser
-firefox,firefox-esr,firefox
+firefox,firefox-esr,firefox-esr
 librewolf,flatpak run io.gitlab.librewolf-community,librewolf
 zen,flatpak run app.zen_browser.zen,zen-icon
 chromium,flatpak run io.github.ungoogled_software.ungoogled_chromium,chromium
