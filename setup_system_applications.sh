@@ -27,9 +27,9 @@ fi
 # =========================================================================== #
 
 # if I were starting a fresh system now, I would probably use ~/.local/src
-# instead of the arbitrary ~/.git-stuff directory that I created years ago.
+# instead of the arbitrary ~/.git-stuff directory that I created years ago
 
-# I would use ~/.local/bin or even ~/bin if I were starting fresh for scripts.
+# I would use ~/.local/bin or even ~/bin if I were starting fresh for scripts
 
 GIT_STUFF="$HOME/.git-stuff"
 SCRIPTS_DIR="$HOME/.my-scripts"
@@ -172,7 +172,6 @@ INSTALL_DEBS() {
                 pipewire-alsa \
                 pipewire-audio \
                 pipewire-audio-client-libraries \
-                pipe \
                 playerctl \
                 pulseaudio \
                 pulsemixer \
@@ -253,7 +252,7 @@ CHOOSE_DEBS_TO_INSTALL() {
         # credit to sikorak666 for the lines below
         sudo cp /usr/share/doc/pipewire/examples/ld.so.conf.d/pipewire-jack-*.conf /etc/ld.so.conf.d/
         sudo ldconfig
-        sudo usermod -a -G pipewire $USER
+        sudo usermod -a -G pipewire "$USER"
     fi
 
     read -p "Install terminal applications? (btop, speedtest-cli, yt-dlp, etc...) [y/n]: " TERMINAL_CHOICE
@@ -294,7 +293,7 @@ ADD_FLATHUB_REMOTE() {
 }
 
 INSTALL_UTILITIES() {
-    flatpak install net.nokyan.Resources com.github.tchx84.Flatseal com.usebottles.bottles com.vscodium.codium com.makemkv.MakeMKV io.github.giantpinkrobots.flatsweep org.upscayl.Upscayl xyz.tytanium.DoorKnocker
+    flatpak install net.nokyan.Resources com.github.tchx84.Flatseal com.usebottles.bottles com.vscodium.codium com.makemkv.MakeMKV io.github.giantpinkrobots.flatsweep org.upscayl.Upscayl xyz.tytanium.DoorKnocker it.mijorus.gearlever
 }
 
 INSTALL_BROWSERS() {
@@ -344,7 +343,6 @@ INSTALL_PYTHON_APPS() {
         "manim"
         "markdown"
         "pdfplumber"
-        "plexapi"
         "protontricks"
         "pwnedpasswords"
         "pyflac"
@@ -360,7 +358,9 @@ INSTALL_PYTHON_APPS() {
     )
 
     for APP in "${PIPX_APPS[@]}"; do
-        pipx install "$APP" || { echo "Failed to install $APP"; exit 1; }
+        if ! pipx install "$APP"; then
+            echo "⚠️ Failed to install $APP"
+        fi
     done
     echo "All Python applications installed successfully!"
 }
@@ -388,6 +388,7 @@ INSTALL_RUST_APPS() {
         "gifski"
         "lovesay"
         "mfp --locked"
+        "n64romconvert"
         "names"
         "oxipng"
         "oxker"
@@ -399,9 +400,10 @@ INSTALL_RUST_APPS() {
     )
 
     for APP in "${CARGO_APPS[@]}"; do
-        cargo install "$APP" || { echo "Failed to install $APP"; exit 1; }
+        if ! cargo install "$APP"; then
+            echo "⚠️ Failed to install $APP"
+        fi
     done
-
     echo "All Rust applications installed successfully!"
 }
 
@@ -446,7 +448,7 @@ fi
 # =========================================================================== #
 
 INSTALL_REAPER() {
-    wget -O reaper.tar.xz http://reaper.fm/files/7.x/reaper761_linux_x86_64.tar.xz
+    wget -O reaper.tar.xz https://www.reaper.fm/files/7.x/reaper780_linux_x86_64.tar.xz
     mkdir ./reaper
     tar -C ./reaper -xf reaper.tar.xz
     ./reaper/reaper_linux_x86_64/install-reaper.sh --install ~/ --integrate-desktop
