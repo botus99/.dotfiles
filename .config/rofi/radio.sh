@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ARGS="--volume=50"
+ARGS="--no-video"
 TITLE="rofi-radio"
 PID_FILE="/tmp/radio_pid"
 IPC_SOCKET="/tmp/mpv_socket"
@@ -13,9 +13,9 @@ declare -A STATIONS=(
     ["📻️ the bootleg boy"]="http://stream.zeno.fm/0r0xa792kwzuv"
     ["📻️ radio spinner"]="https://live.radiospinner.com/lofi-hip-hop-64"
     ["🎷 smooth chill"]="https://media-ssl.musicradio.com/SmoothChill"
-    ["🏛️ wcpt 820"]="https://26183.live.streamtheworld.com/WCPTAM.mp3"
-    ["🤾 wscr 670"]="https://prod-44-192-113-78.amperwave.net/audacy-wscramaac-imc"
-    ["🤾 wmvp 1000"]="https://prod-54-242-39-29.amperwave.net/goodkarma-wmvpammp3-ibc1"
+    ["🏛️ wcpt 820"]="https://playerservices.streamtheworld.com/api/livestream-redirect/WCPTAM.mp3"
+    ["🤾 wscr 670"]="http://stream.abacast.net/direct/audacy-wscrfmaac-imc"
+    ["🤾 wmvp 1000"]="https://live.amperwave.net/direct/goodkarma-wmvpammp3-ibc1"
     ["📢 npr"]="http://npr-ice.streamguys1.com/live.mp3"
     ["🪩 classic vinyl hd"]="https://icecast.walmradio.com:8443/classic_opus"
     ["📻️ old time radio"]="https://icecast.walmradio.com:8443/otr_opus"
@@ -31,6 +31,7 @@ declare -A STATIONS=(
 	["🤘 rockantenne"]="http://mp3channels.webradio.rockantenne.de/heavy-metal"
 	["🤘 bandit metal"]="https://wr03-ice.stream.khz.se/wr03_mp3"
 	["🤘 metalrock.fm"]="https://kathy.torontocast.com:2800/;"
+	["🐶 snoopy chill time"]="https://www.youtube.com/watch?v=fK2dpL1GdDE"
 )
 
 notification() {
@@ -80,7 +81,7 @@ main() {
     notification "$choice"
 
     # launch radio station in the background
-    mpv --title="$TITLE" --input-ipc-server="$IPC_SOCKET" $ARGS "$target" &
+    mpv --title="$TITLE" --input-ipc-server="$IPC_SOCKET" "$ARGS" "$target" &
 
     # save PID of mpv process
     echo $! > "$PID_FILE"
