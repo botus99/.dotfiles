@@ -1,8 +1,6 @@
 # $HOME/.config/kitty/ncmpcpp.session
 
 layout tall:bias=67
-cd ~
 launch ncmpcpp --screen playlist
-launch bash -c '${HOME}/.config/ncmpcpp/album_cover_poller.sh'
+launch bash -c '${HOME}/Documents/GitHub/.my-scripts/system/mpc-coverart-np'
 launch bash -c 'ncmpcpp --config=${HOME}/.config/ncmpcpp/viz.conf --screen visualizer'
-# launch bash -c 'cava'

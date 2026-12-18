@@ -1,0 +1,6 @@
+# $HOME/.config/kitty/ncmpcpp.session
+
+layout tall:bias=67
+launch ncmpcpp --screen playlist
+launch bash -c '${HOME}/.config/ncmpcpp/album_cover_poller.sh'
+launch bash -c 'cava'

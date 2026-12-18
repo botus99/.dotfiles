@@ -62,7 +62,8 @@ mlmf (movies),st -e mlmf "/media/george/movies/MOVIES/",terminal
 ^tag(gMusic)
 back,^back()
 spotiflac,$HOME/AppImages/spotiflac.appimage,spotify
-ncmpcpp,$HOME/.config/autostart/ncmpcpp.sh,multimedia-audio-player
+ncmpcpp-retro,$HOME/.config/autostart/ncmpcpp-retro.sh,multimedia-audio-player
+ncmpcpp-hd,$HOME/.config/autostart/ncmpcpp-hd.sh,multimedia-audio-player
 code-radio,st -e code-radio-cli,library-internet-radio
 musicforprogrammers,st -e mfp,library-internet-radio
 tunein,st -e tunein-cli,library-internet-radio
