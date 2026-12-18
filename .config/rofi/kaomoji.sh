@@ -1,11 +1,16 @@
 #!/bin/sh
-#
-# pastes the selected kaomoji into your currently focused window
+# =========================================================================== #
+# Name:        emoji.sh
+# Author:      botus99
+# Created:     2026-03-08
+# Description: use rofi for selecting kaomojis
+# =========================================================================== #
+
 # kaomoji list downloaded from:
-# https://github.com/fdw/rofimoji/raw/refs/heads/main/src/picker/data/kaomoji.csv
+# https://github.com/fdw/rofimoji/
 
 # show kaomoji list with rofi and get selection
-CHOICE=$(rofi -dmenu -p "" -config "${HOME}/.config/rofi/emoji.rasi" -i -l 12 < "${HOME}/.local/share/kaomoji")
+CHOICE=$(rofi -dmenu -p "" -config "${HOME}/.config/rofi/emoji.rasi" -i -l 12 < "${HOME}/.local/share/kaomoji/kaomoji")
 
 # exit if no choice
 [ "$CHOICE" ] || exit
