@@ -233,9 +233,11 @@ case $BLOCK_BUTTON in
 	[ $(($(date '+%s') - $(stat -c %Y "$doppler"))) -gt "$secs" ] && getdoppler
 	showdoppler ;;
 	2) pickloc && getdoppler && showdoppler ;;
-	3) notify-send "🗺️ doppler radar module" "\ left click for local doppler radar
- middle click to update radar location
-after $secs seconds, new clicks will also automatically update the doppler radar"  ;;
+	3) notify-send "🗺️ doppler radar module" "\-----
+- left click for local doppler radar
+- middle click to update radar location
+-----
+after $secs seconds, new clicks update the doppler radar"  ;;
 	6) setsid -f "$TERMINAL" -e "$EDITOR" "$0" ;;
 esac
 
